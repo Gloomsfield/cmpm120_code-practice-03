@@ -1,6 +1,6 @@
-// Code Practice: RNGolf
-// Name: 
-// Date:
+// code practice 03 - RNGolf
+// amory acosta
+// 2026/01/30
 
 'use strict'
 
@@ -8,6 +8,12 @@ let config = {
     type: Phaser.AUTO,
     width: 640,
     height: 960,
+	physics: {
+		default: 'arcade',
+		arcade: {
+			debug: true,
+		},
+	},
     scene: [ Play ]
 }
 
