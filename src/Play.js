@@ -22,8 +22,17 @@ class Play extends Phaser.Scene {
         this.grass = this.add.image(0, 0, 'grass').setOrigin(0)
 
         // add cup
+		this.cup = this.physics.add.sprite(width / 2.0, height / 10.0, 'cup');
+		this.cup.body.setCircle(this.cup.width / 4.0);
+		this.cup.body.setOffset(this.cup.width / 4.0);
+		this.cup.body.setImmovable(true);
         
         // add ball
+		this.ball = this.physics.add.sprite(width / 2.0, height - height / 10.0, 'ball');
+		this.ball.body.setCircle(this.ball.width / 2.0);
+		this.ball.body.setCollideWorldBounds(true);
+		this.ball.body.setBounce(0.5);
+		this.ball.body.setDamping(true).setDrag(0.5);
 
         // add walls
 
