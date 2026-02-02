@@ -48,6 +48,10 @@ class Play extends Phaser.Scene {
 		this.walls = this.add.group([wall_1, wall_2]);
 
         // add one-way
+		this.one_way = this.physics.add.sprite(width / 2.0, height / 4.0 * 3.0, 'oneway');
+		this.one_way.setX(Phaser.Math.Between(0 + this.one_way.width / 2.0, width - this.one_way.width / 2.0));
+		this.one_way.body.setImmovable(true);
+		this.one_way.body.checkCollision.down = false;
 
         // add pointer input
 		this.input.on('pointerdown', (pointer) => {
