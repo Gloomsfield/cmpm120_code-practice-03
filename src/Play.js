@@ -37,6 +37,15 @@ class Play extends Phaser.Scene {
 		this.ball.body.setDamping(true).setDrag(0.5);
 
         // add walls
+		let wall_1 = this.physics.add.sprite(0, height / 4, 'wall');
+		wall_1.setX(Phaser.Math.Between(0.0 + wall_1.width / 2.0, width - wall_1.width / 2.0));
+		wall_1.body.setImmovable(true);
+
+		let wall_2 = this.physics.add.sprite(0, height / 2, 'wall');
+		wall_2.setX(Phaser.Math.Between(0.0 + wall_2.width / 2.0, width - wall_2.width / 2.0));
+		wall_2.body.setImmovable(true);
+
+		this.walls = this.add.group([wall_1, wall_2]);
 
         // add one-way
 
