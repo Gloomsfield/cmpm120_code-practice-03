@@ -70,6 +70,7 @@ class Play extends Phaser.Scene {
 		this.physics.add.collider(this.ball, this.walls);
 
         // ball/one-way collision
+		this.physics.add.collider(this.ball, this.one_way);
     }
 
     update() {
