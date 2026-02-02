@@ -49,6 +49,9 @@ class Play extends Phaser.Scene {
 		});
 
         // cup/ball collision
+		this.physics.add.collider(this.ball, this.cup, (ball, cup) => {
+			ball.destroy();
+		});
 
         // ball/wall collision
 
