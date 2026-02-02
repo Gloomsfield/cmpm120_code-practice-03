@@ -5,7 +5,9 @@ class Play extends Phaser.Scene {
 
     init() {
         // useful variables
-
+		this.SHOT_VELOCITY_X = 200.0;
+		this.SHOT_VELOCITY_Y_MIN = 700;
+		this.SHOT_VELOCITY_Y_MAX = 1100;
     }
 
     preload() {
