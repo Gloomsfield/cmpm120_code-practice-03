@@ -29,13 +29,6 @@ class Play extends Phaser.Scene {
 		this.cup.body.setOffset(this.cup.width / 4.0);
 		this.cup.body.setImmovable(true);
         
-        // add ball
-		this.ball = this.physics.add.sprite(width / 2.0, height - height / 10.0, 'ball');
-		this.ball.body.setCircle(this.ball.width / 2.0);
-		this.ball.body.setCollideWorldBounds(true);
-		this.ball.body.setBounce(0.5);
-		this.ball.body.setDamping(true).setDrag(0.5);
-
         // add walls
 		let wall_1 = this.physics.add.sprite(0, height / 4, 'wall');
 		wall_1.setX(Phaser.Math.Between(0.0 + wall_1.width / 2.0, width - wall_1.width / 2.0));
@@ -53,6 +46,9 @@ class Play extends Phaser.Scene {
 		this.one_way.body.setImmovable(true);
 		this.one_way.body.checkCollision.down = false;
 
+        // add ball
+		this.spawn_ball();
+
         // add pointer input
 		this.input.on('pointerdown', (pointer) => {
 			let shot_direction = Number(pointer.y <= this.ball.y) - Number(pointer.y > this.ball.y);
@@ -60,10 +56,24 @@ class Play extends Phaser.Scene {
 			this.ball.body.setVelocityX(Phaser.Math.Between(-this.SHOT_VELOCITY_X, this.SHOT_VELOCITY_X));
 			this.ball.body.setVelocityY(shot_direction * Phaser.Math.Between(this.SHOT_VELOCITY_Y_MIN, this.SHOT_VELOCITY_Y_MAX));
 		});
+    }
+
+    update() {
+
+    }
+
+	spawn_ball() {
+		this.ball = this.physics.add.sprite(width / 2.0, height - height / 10.0, 'ball');
+		this.ball.body.setCircle(this.ball.width / 2.0);
+		this.ball.body.setCollideWorldBounds(true);
+		this.ball.body.setBounce(0.5);
+		this.ball.body.setDamping(true).setDrag(0.5);
+
 
         // cup/ball collision
 		this.physics.add.collider(this.ball, this.cup, (ball, cup) => {
 			ball.destroy();
+			this.spawn_ball();
 		});
 
         // ball/wall collision
@@ -71,11 +81,7 @@ class Play extends Phaser.Scene {
 
         // ball/one-way collision
 		this.physics.add.collider(this.ball, this.one_way);
-    }
-
-    update() {
-
-    }
+	}
 }
 /*
 CODE CHALLENGE
