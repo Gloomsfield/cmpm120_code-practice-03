@@ -41,6 +41,12 @@ class Play extends Phaser.Scene {
         // add one-way
 
         // add pointer input
+		this.input.on('pointerdown', (pointer) => {
+			let shot_direction = Number(pointer.y <= this.ball.y) - Number(pointer.y > this.ball.y);
+
+			this.ball.body.setVelocityX(Phaser.Math.Between(-this.SHOT_VELOCITY_X, this.SHOT_VELOCITY_X));
+			this.ball.body.setVelocityY(shot_direction * Phaser.Math.Between(this.SHOT_VELOCITY_Y_MIN, this.SHOT_VELOCITY_Y_MAX));
+		});
 
         // cup/ball collision
 
